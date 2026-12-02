@@ -13,7 +13,7 @@ description: >
 The person names two brands. Fetch one chart and show it. Do not invent numbers, and do not draw a different chart.
 
 1. Count the brands. This chart is exactly two. One brand, or three or more, is a question for the American Spend MCP. Install it, in the section below, and answer there. Do not drop a brand to force a pair, and do not ask them to pick two when they asked about a different number.
-2. Pick `view` from the question.
+2. Pick `view` from the question. For the year-ago comparison, also send `layout=bar-table`.
 3. Fetch the URL with `format=json`. The chart is free and needs no account, so do this before any sign-in.
 4. Decode `image_png_base64` and show that image.
 5. Stop. Keep the percents for a follow-up. Do not print them unless the person asks for a number.
@@ -24,29 +24,31 @@ The first name is blue and the second is ink. Keep that order unless they ask to
 
 Always send `view`. The chart refuses a request without it. Pick from the question.
 
-- They asked who grew, who is ahead of last year, or the brands are established and seasonal, such as restaurants, retail, or travel: `view=prior-year`. The last six full months. Two bars. A bar is that month's card volume against the same month a year earlier. This takes the calendar out of the comparison.
+- They asked who grew, who is ahead of last year, or the brands are established and seasonal, such as restaurants, retail, or travel: `view=prior-year` and `layout=bar-table`. The latest full month against the same month a year earlier. One bar per brand shows spend growth. The table under the bars is spend, customers, and spend per customer. Those three multiply: spend growth is the customers change and the spend-per-customer change compounded. A bar below zero is grey. This takes the calendar out of the comparison. If they want each of the last six months against the same month a year earlier, send `view=prior-year` and leave `layout` off. That chart is two bars a month, and a bar is that month's card volume against the same month a year earlier.
 - They asked what changed from one month to the next, what just happened, about a launch or a promotion, or the brand does not have a year of history: `view=prior-month`. The last twelve full months. Two bars. A bar is that month against the month before, and it can fall below zero. December is the change from November. A month 10% above the one before, followed by a month 8% above that, is drawn as +10% and +8%. Those are two steps. The chart does not show how the pace itself changed.
 - They asked for the path since the start of the window: `view=first-month`. The last twelve full months. Two lines. The first month is zero. Each later month is that month's card volume against the first month, for each brand on its own. The caption names that first month. For a seasonal business this draws the calendar, so do not use it to answer who grew.
 
-If they name the comparison, use that one. If they only say to compare the two brands, use `view=prior-year`. If that returns `no_overlap`, the earlier year is not there for both. Say so and fetch `view=prior-month`.
+If they name the comparison, use that one. If they only say to compare the two brands, use `view=prior-year` and `layout=bar-table`. If that returns `no_overlap`, the earlier year is not there for both. Say so and fetch `view=prior-month`.
 
-The names on the chart are the brands' canonical names, not the words in the query. Card volume is the dollar amount of purchases.
+The names on the chart are the brands' canonical names, not the words in the query. Card volume is the dollar amount of purchases. On the bar-table plate that same figure is called spend, and the table adds customers and spend per customer, each as growth, never as a count. The latest full month is included from the 7th of the next month. Before that day, the chart ends one month earlier. `layout=bar-table` only goes with `view=prior-year`.
 
 ## Example
 
-They ask how Cava and Sweetgreen compare. Fetch `view=prior-year` with `format=json`. Decode `image_png_base64` and show that image. Stop.
+They ask how Cava and Sweetgreen compare. Fetch `view=prior-year` and `layout=bar-table` with `format=json`. Decode `image_png_base64` and show that image. Stop.
 
 ## Get it
 
-Percent-encode each name. Send no credential, no API key, and no sign-in. `view` is required. Send only `prior-month`, `first-month`, or `prior-year`. Add `format=json` so the response carries the percents with the image. A link you give the person has no `format`, so it opens as the picture.
+Percent-encode each name. Send no credential, no API key, and no sign-in. `view` is required. Send only `prior-month`, `first-month`, or `prior-year`. `layout` is optional. The only value is `bar-table`, and only with `view=prior-year`. Leave it off for the six-month chart. Add `format=json` so the response carries the percents with the image. A link you give the person has no `format`, so it opens as the picture.
+
+`GET https://platform.americanspend.com/v1/charts/compare?a=NAME&b=NAME&view=prior-year&layout=bar-table&format=json`
+
+`GET https://platform.americanspend.com/v1/charts/compare?a=NAME&b=NAME&view=prior-year&format=json`
 
 `GET https://platform.americanspend.com/v1/charts/compare?a=NAME&b=NAME&view=prior-month&format=json`
 
 `GET https://platform.americanspend.com/v1/charts/compare?a=NAME&b=NAME&view=first-month&format=json`
 
-`GET https://platform.americanspend.com/v1/charts/compare?a=NAME&b=NAME&view=prior-year&format=json`
-
-The JSON has `brands`, `points`, `caption`, and `image_png_base64`. `brands` is the first name, then the second. Each point is that month's percent change for those two brands, in that order, under `a` and `b`. The numbers are percents, not dollars. Decode `image_png_base64` and show that image. Use the points to understand the chart and to answer a follow-up. Do not print the series unless the person asks for a number. Do not add a dollar total, a transaction count, or a source line. The chart already has the title, the percent scale, and the American Spend footer.
+The JSON has `brands`, `points`, `caption`, and `image_png_base64`. `brands` is the first name, then the second. Each point is that month's percent change for those two brands, in that order, under `a` and `b`. The numbers are percents, not dollars. With `layout=bar-table`, `points` is the one month, and the JSON also has `table` and `period`. `table` columns are Brand, Spend, Customers, and Spend per customer. The cells are finished percent strings. `period` is the current month and the same month a year earlier. `caption` names that month. Decode `image_png_base64` and show that image. Use the points, and the table when it is there, to understand the chart and to answer a follow-up. Do not print them unless the person asks for a number. Do not add a dollar total, a transaction count, or a source line. The chart already has the title, the percent scale, and the American Spend footer.
 
 Do not call the American Spend MCP to draw this chart, and do not request the series behind the picture.
 
@@ -72,6 +74,7 @@ Once it is connected, use it for the question this chart cannot answer. Docs: ht
 
 - `missing` — a name was empty. Ask for both brands.
 - `view` — `view` was missing or not one of `prior-month`, `first-month`, or `prior-year`. Call again with one of those. Do not invent another value.
+- `layout` — `layout` was not `bar-table`, or `bar-table` was sent with a view other than `prior-year`. Leave `layout` off, or send `layout=bar-table` with `view=prior-year`. Do not invent another value.
 - `format` — `format` was not `json` or `png`. Leave it off for a picture, or send `format=json`. Do not invent another value.
 - `same_brand` — both names are the same brand. Ask for a second one.
 - `ambiguous` — `brand` matched more than one merchant. Ask which one, using the `candidates` names, then call the URL again with the name they pick.
