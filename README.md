@@ -1,8 +1,8 @@
 # American Spend skills
 
-Public skills. No account and no API key.
+Public skills to access the Spend Graph. Made by American Spend.
 
-The signed-in data server is a different repository. These skills call public chart routes and return a picture.
+No account and no API key. The signed-in data server is a different repository.
 
 ## compare-brands
 
