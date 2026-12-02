@@ -1,14 +1,14 @@
 ---
-name: brand-vs-brand
+name: compare-brands
 description: >
-  Draws one chart of two brands' spend. Use when someone says brand vs brand,
-  asks which of two brands is growing faster, asks to compare two brands, or
-  asks for a picture of two brands' spending. One brand, or three or more,
-  needs the American Spend MCP. So does a category, a place, a daily or
-  weekly series, or a dollar total.
+  Draws one chart of two brands' spend. Use when someone says compare brands,
+  brand vs brand, asks which of two brands is growing faster, or asks for a
+  picture of two brands' spending. One brand, or three or more, needs the
+  American Spend MCP. So does a category, a place, a daily or weekly series,
+  or a dollar total.
 ---
 
-# Brand versus brand
+# Compare brands
 
 The person names two brands. Fetch one chart and show it. Do not invent numbers, and do not draw a different chart.
 
