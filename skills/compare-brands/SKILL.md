@@ -63,7 +63,7 @@ The person does not need an American Spend account beforehand. The first sign-in
 Do not add the server, and do not edit the agent's tools or configuration. Send the person to the page. They add it, and they sign in.
 
 - Claude: send this link. It opens the custom connector with the name and URL already filled in: https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=American+Spend&connectorUrl=https%3A%2F%2Fplatform.americanspend.com%2Fmcp
-- ChatGPT, on the web, on a paid plan: open [chatgpt.com/plugins](https://chatgpt.com/plugins), then Add, then Add custom MCP server, and paste `https://platform.americanspend.com/mcp-openai`.
+- ChatGPT, on the web, on a paid plan: install the plugin: https://chatgpt.com/plugins/plugin_asdk_app_6afc88129c908191bde7f4d08db6eb3e
 - Codex, and other OpenAI coding agents: send `https://platform.americanspend.com/mcp-openai`.
 - Cursor, VS Code, Claude Code, and the rest: send `https://platform.americanspend.com/mcp`.
 
