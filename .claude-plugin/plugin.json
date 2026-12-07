@@ -1,0 +1,13 @@
+{
+  "name": "american-spend",
+  "displayName": "American Spend",
+  "description": "Charts of two brands' card spending from the American Spend model. No account and no API key.",
+  "version": "1.0.0",
+  "author": {
+    "name": "American Spend",
+    "url": "https://www.americanspend.com"
+  },
+  "homepage": "https://github.com/americanspend/skills",
+  "repository": "https://github.com/americanspend/skills",
+  "license": "MIT"
+}
