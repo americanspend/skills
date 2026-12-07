@@ -15,7 +15,7 @@ The person names two brands. Fetch one chart and show it. Do not invent numbers,
 1. Count the brands. This chart is exactly two. One brand, or three or more, is outside this chart. Say so and stop. Do not drop a brand to force a pair, and do not ask them to pick two when they asked about a different number. Do not install anything, and do not change the agent's tools.
 2. Pick `view` from the question. For the six-month year-ago chart, also send `layout=chart-only`.
 3. Fetch the URL with `format=json`. The chart is free and needs no account, so do this before any sign-in.
-4. Decode `image_png_base64` and show that image.
+4. Decode `image_png_base64` and show that image. The reply is the picture.
 5. Stop. Keep the percents for a follow-up. Do not print them unless the person asks for a number.
 
 ## Which picture
@@ -38,7 +38,7 @@ They ask how Cava and Sweetgreen compare. Fetch `view=prior-year` with `format=j
 
 ## Get it
 
-Percent-encode each name. Send no credential, no API key, and no sign-in. `view` is required. Send only `prior-month`, `first-month`, or `prior-year`. `layout` is optional. Leave it off. `chart-only` with `view=prior-year` is the six-month chart. `bar-table` is the same as leaving `layout` off, and only with `view=prior-year`. Add `format=json` so the response carries the percents with the image. A link you give the person has no `format`, so it opens as the picture.
+Percent-encode each name. Send no credential, no API key, and no sign-in. `view` is required. Send only `prior-month`, `first-month`, or `prior-year`. `layout` is optional. Leave it off. `chart-only` with `view=prior-year` is the six-month chart. `bar-table` is the same as leaving `layout` off, and only with `view=prior-year`. Add `format=json` so the response carries the percents with the image. The reply is the picture.
 
 `GET https://platform.americanspend.com/v1/charts/compare?a=NAME&b=NAME&view=prior-year&format=json`
 
